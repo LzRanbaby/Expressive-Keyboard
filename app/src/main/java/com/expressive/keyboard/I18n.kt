@@ -18,13 +18,14 @@ object I18n {
     private fun systemLang(): String = when (Locale.getDefault().language) {
         "ru", "uk", "be", "kk", "ky", "tg", "tt", "ba", "uz" -> "ru"
         "es" -> "es"
+        "zh" -> "zh"
         else -> "en"
     }
 
-    /** setting: SYSTEM, ru или en. */
+    /** setting: SYSTEM, ru, en или zh. */
     fun apply(setting: String) {
         val next = when (setting) {
-            "ru", "en" -> setting
+            "ru", "en", "zh" -> setting
             else -> systemLang()
         }
         if (next != lang) lang = next
@@ -37,6 +38,7 @@ object I18n {
 fun tr(ru: String): String = when (I18n.lang) {
     "ru" -> ru
     "es" -> ES_EXTRA[ru] ?: ES_STRINGS[ru] ?: EN_EXTRA[ru] ?: EN_STRINGS[ru] ?: ru
+    "zh" -> ZH_STRINGS[ru] ?: EN_EXTRA[ru] ?: EN_STRINGS[ru] ?: ru
     else -> EN_EXTRA[ru] ?: EN_STRINGS[ru] ?: ru
 }
 
